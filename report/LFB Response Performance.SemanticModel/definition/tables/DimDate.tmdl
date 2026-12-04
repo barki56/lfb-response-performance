@@ -1,0 +1,116 @@
+table DimDate
+	lineageTag: e4fe143f-61ca-44ec-80c6-41c5b22f1fa0
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 812d5517-9c4f-47c0-8ab1-2e530a17c7c7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 7e7dff67-7cbe-4450-a5ac-691a970b2ba9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 13924f7c-4fe0-4999-be90-4efd6e429a2d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		formatString: 0
+		lineageTag: daf5dad4-5fa7-47d0-a332-2f73f583aaad
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 9183442d-3115-429f-96f6-1e94526d9481
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		lineageTag: fa668418-90c1-45aa-bf55-22fb13277042
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNo
+		formatString: 0
+		lineageTag: 617f9774-e14a-42d2-917d-40f1b7041d9b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [DayOfWeekNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		lineageTag: 44b36411-4370-4473-a290-61be76d525fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DayOfWeek]
+		sortByColumn: DayOfWeekNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 92ddd0bd-6ebc-43a3-a389-802ee37d8cfb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsWeekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart = DATE ( YEAR ( DimDate[Date] ), MONTH ( DimDate[Date] ), 1 )
+		formatString: mmmm yyyy
+		lineageTag: c06cccf1-ee83-4ee2-8fed-93408054d634
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				VAR StartDate = DATE ( YEAR ( MIN ( FactIncident[DateOfCall] ) ), 1, 1 )
+				VAR EndDate   = DATE ( YEAR ( MAX ( FactIncident[DateOfCall] ) ), 12, 31 )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( StartDate, EndDate ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & QUARTER ( [Date] ),
+				    "MonthNo", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "mmm" ),
+				    "YearMonth", FORMAT ( [Date], "yyyy-mm" ),
+				    "DayOfWeekNo", WEEKDAY ( [Date], 2 ),
+				    "DayOfWeek", FORMAT ( [Date], "ddd" ),
+				    "IsWeekend", WEEKDAY ( [Date], 2 ) > 5
+				)
+
+	annotation PBI_Id = 541c5e87cf104734933c00a52689745d
+

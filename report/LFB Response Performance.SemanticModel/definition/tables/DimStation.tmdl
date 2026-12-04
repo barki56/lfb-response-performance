@@ -1,0 +1,43 @@
+table DimStation
+	lineageTag: 0b4129b9-ee45-4675-852e-4e09bcef397f
+
+	column StationCode
+		dataType: string
+		lineageTag: 1d2ed9bf-b4f9-42c2-86c6-aeeac6723fd0
+		summarizeBy: none
+		sourceColumn: StationCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Station
+		dataType: string
+		lineageTag: 5b186596-b39c-41cf-a5b6-fcf53efa2dc1
+		summarizeBy: none
+		sourceColumn: Station
+
+		annotation SummarizationSetBy = Automatic
+
+	column StationIncidents = CALCULATE ( COUNTROWS ( FactIncident ) )
+		formatString: 0
+		lineageTag: 3eb5d761-277f-4298-ab20-1f751b9734ce
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStation = m
+		mode: import
+		source =
+				let
+				    Source = FactMobilisation,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"DeployedFromStation_Code", "DeployedFromStation_Name"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"DeployedFromStation_Code", "StationCode"}, {"DeployedFromStation_Name", "Station"}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Renamed Columns",{{"Station", Text.Trim, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Trimmed Text", {"Station"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each [Station] <> null and [Station] <> "")
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

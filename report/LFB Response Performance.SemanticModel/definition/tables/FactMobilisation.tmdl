@@ -1,0 +1,233 @@
+table FactMobilisation
+	lineageTag: 75d0a2ee-1a4c-4b95-8836-a77d86713098
+
+	column IncidentNumber
+		dataType: string
+		lineageTag: 98fce250-6d1c-44c1-873a-9394ada824c8
+		summarizeBy: none
+		sourceColumn: IncidentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 26583af8-0453-4379-9330-1516fc845ce4
+		summarizeBy: sum
+		sourceColumn: CalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column BoroughName
+		dataType: string
+		lineageTag: 50c1e7be-92a2-4558-a2be-557f60c83043
+		summarizeBy: none
+		sourceColumn: BoroughName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WardName
+		dataType: string
+		lineageTag: 87221f80-fa0f-4089-845b-d207f670156c
+		summarizeBy: none
+		sourceColumn: WardName
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourOfCall
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b345c3e-8621-4070-b682-6ab0e21e0eae
+		summarizeBy: sum
+		sourceColumn: HourOfCall
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResourceMobilisationId
+		dataType: int64
+		formatString: 0
+		lineageTag: 12e51bc4-a351-424c-ad39-f955902e9484
+		summarizeBy: count
+		sourceColumn: ResourceMobilisationId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resource_Code
+		dataType: string
+		lineageTag: 60e5f447-9ab3-4003-bbea-81459918e032
+		summarizeBy: none
+		sourceColumn: Resource_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column PerformanceReporting
+		dataType: string
+		lineageTag: 62f1f626-1257-4883-a061-1ac28cd79f35
+		summarizeBy: none
+		sourceColumn: PerformanceReporting
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateAndTimeMobilised
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4ee134bf-3eb8-4085-88f4-1ab761230f68
+		summarizeBy: none
+		sourceColumn: DateAndTimeMobilised
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateAndTimeMobile
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aa9b8e05-f5fa-447f-8c18-cb71de09e827
+		summarizeBy: none
+		sourceColumn: DateAndTimeMobile
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateAndTimeArrived
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d9e8000e-b75a-42a2-9c34-a680aff451c5
+		summarizeBy: none
+		sourceColumn: DateAndTimeArrived
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateAndTimeLeft
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f7bf68dd-6ab6-4340-9d22-635c1a191511
+		summarizeBy: none
+		sourceColumn: DateAndTimeLeft
+
+		annotation SummarizationSetBy = Automatic
+
+	column TurnoutTimeSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 7df07d6f-919f-45ce-8ca6-85f3ce6c3691
+		summarizeBy: sum
+		sourceColumn: TurnoutTimeSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column TravelTimeSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: e11bab74-89b1-44f6-a5c2-27e851e6158c
+		summarizeBy: sum
+		sourceColumn: TravelTimeSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttendanceTimeSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 39b7ce95-5643-4a8c-9579-8fe885866b9e
+		summarizeBy: sum
+		sourceColumn: AttendanceTimeSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeployedFromStation_Code
+		dataType: string
+		lineageTag: 1928141c-6860-4f43-96a6-d4598cce112d
+		summarizeBy: none
+		sourceColumn: DeployedFromStation_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeployedFromStation_Name
+		dataType: string
+		lineageTag: b4cda271-1c14-4301-adef-84f511b71ccc
+		summarizeBy: none
+		sourceColumn: DeployedFromStation_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeployedFromLocation
+		dataType: string
+		lineageTag: 4136a88a-734f-41c2-8fd5-a0b171fc37b8
+		summarizeBy: none
+		sourceColumn: DeployedFromLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column PumpOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: 99c42e09-bd17-45f0-b92c-95aded01f277
+		summarizeBy: sum
+		sourceColumn: PumpOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlusCode_Code
+		dataType: string
+		lineageTag: 9f74d9e1-d535-45cb-ac07-b6560a023959
+		summarizeBy: none
+		sourceColumn: PlusCode_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlusCode_Description
+		dataType: string
+		lineageTag: d3c3b159-f3b3-4595-baeb-38f1f9c7efd4
+		summarizeBy: none
+		sourceColumn: PlusCode_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column DelayCodeId
+		dataType: string
+		lineageTag: cfb7052a-7cce-4ae1-94e1-bb904ac199d6
+		summarizeBy: none
+		sourceColumn: DelayCodeId
+
+		annotation SummarizationSetBy = Automatic
+
+	column DelayCode_Description
+		dataType: string
+		lineageTag: d7a9b3bb-2b63-4853-8a99-807ea833301a
+		summarizeBy: none
+		sourceColumn: DelayCode_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column MobilisedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 16976052-7fd3-4b56-9790-9fc8cfbab612
+		summarizeBy: none
+		sourceColumn: MobilisedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactMobilisation = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(pRootFolder & "\data\raw\mobilisation"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"IncidentNumber", type text}, {"CalYear", Int64.Type}, {"BoroughName", type text}, {"WardName", type text}, {"HourOfCall", Int64.Type}, {"ResourceMobilisationId", Int64.Type}, {"Resource_Code", type text}, {"PerformanceReporting", type text}, {"TurnoutTimeSeconds", type text}, {"TravelTimeSeconds", type text}, {"AttendanceTimeSeconds", Int64.Type}, {"DeployedFromStation_Code", type text}, {"DeployedFromStation_Name", type text}, {"DeployedFromLocation", type text}, {"PumpOrder", Int64.Type}, {"PlusCode_Code", type text}, {"PlusCode_Description", type text}, {"DelayCodeId", type text}, {"DelayCode_Description", type text}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Changed Type",{"Source.Name", "IncidentNumber", "CalYear", "BoroughName", "WardName", "HourOfCall", "ResourceMobilisationId", "Resource_Code", "PerformanceReporting", "DateAndTimeMobilised", "DateAndTimeMobile", "DateAndTimeArrived", "DateAndTimeLeft", "TurnoutTimeSeconds", "TravelTimeSeconds", "AttendanceTimeSeconds", "DateAndTimeReturned", "DeployedFromStation_Code", "DeployedFromStation_Name", "DeployedFromLocation", "PumpOrder", "PlusCode_Code", "PlusCode_Description", "DelayCodeId", "DelayCode_Description"}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Reordered Columns", {{"DateAndTimeMobilised", type datetime}, {"DateAndTimeMobile", type datetime}, {"DateAndTimeArrived", type datetime}, {"DateAndTimeLeft", type datetime}}, "en-GB"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type with Locale","NULL",null,Replacer.ReplaceValue,{"Source.Name", "IncidentNumber", "CalYear", "BoroughName", "WardName", "HourOfCall", "ResourceMobilisationId", "Resource_Code", "PerformanceReporting", "DateAndTimeMobilised", "DateAndTimeMobile", "DateAndTimeArrived", "DateAndTimeLeft", "TurnoutTimeSeconds", "TravelTimeSeconds", "AttendanceTimeSeconds", "DateAndTimeReturned", "DeployedFromStation_Code", "DeployedFromStation_Name", "DeployedFromLocation", "PumpOrder", "PlusCode_Code", "PlusCode_Description", "DelayCodeId", "DelayCode_Description"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Replaced Value",{"Source.Name", "DateAndTimeReturned"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "MobilisedDate", each DateTime.Date([DateAndTimeMobilised])),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"MobilisedDate", type date}, {"TravelTimeSeconds", Int64.Type}, {"TurnoutTimeSeconds", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

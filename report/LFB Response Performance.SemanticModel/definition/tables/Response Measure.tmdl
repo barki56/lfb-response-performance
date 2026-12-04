@@ -1,0 +1,49 @@
+table 'Response Measure'
+	lineageTag: 9fbf1fc9-9c6c-4ccf-a225-dc5605f7d9ee
+
+	column 'Response Measure'
+		lineageTag: 40b8dc20-9ddc-4a93-9ca6-f25c6964c9b4
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Response Measure Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Response Measure Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Response Measure Fields'
+		isHidden
+		lineageTag: 74d4715f-e28f-4eca-936b-17da407fc72b
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Response Measure Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Response Measure Order'
+		isHidden
+		formatString: 0
+		lineageTag: 38d7a9e3-25a9-489b-a7c6-d10950510ac7
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Response Measure' = calculated
+		mode: import
+		source =
+				{
+				    ("Avg First Pump (min)", NAMEOF('_Measures'[Avg First Pump (min)]), 0),
+				    ("% First Pump Within 6 Min", NAMEOF('_Measures'[% First Pump Within 6 Min]), 1),
+				    ("P90 First Pump (min)", NAMEOF('_Measures'[P90 First Pump (min)]), 2)
+				}
+
+	annotation PBI_Id = be789bec09c74b69bdd2d0b1f540ef54
+

@@ -1,0 +1,36 @@
+table DimBorough
+	lineageTag: 75e8f65a-39ef-4148-8ffc-3340aca7cb0a
+
+	column BoroughCode
+		dataType: string
+		lineageTag: 037e5c57-c5eb-4915-8b97-cc91d9761fce
+		summarizeBy: none
+		sourceColumn: BoroughCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borough
+		dataType: string
+		lineageTag: ab37598e-a4fe-46b5-a682-135adfcae81f
+		summarizeBy: none
+		sourceColumn: Borough
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimBorough = m
+		mode: import
+		source =
+				let
+				    Source = FactIncident,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"IncGeo_BoroughCode", "Borough"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"IncGeo_BoroughCode"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"IncGeo_BoroughCode", "BoroughCode"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [BoroughCode] <> null and [BoroughCode] <> ""),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Filtered Rows",{{"Borough", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

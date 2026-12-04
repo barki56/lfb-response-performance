@@ -1,0 +1,155 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "8b3bdbcfc6ba30dba77d",
+  "position": {
+    "x": 10,
+    "y": 48.333333333333336,
+    "z": 0,
+    "height": 376.66666666666669,
+    "width": 1236.6666666666667,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "DimDate.Year",
+              "nativeQueryRef": "Year",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "% First Pump Within 6 Min"
+                }
+              },
+              "queryRef": "_Measures.% First Pump Within 6 Min",
+              "nativeQueryRef": "% First Pump Within 6 Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg First Pump (min)"
+                }
+              },
+              "queryRef": "_Measures.Avg First Pump (min)",
+              "nativeQueryRef": "Avg First Pump (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Incidents"
+                }
+              },
+              "queryRef": "_Measures.Incidents",
+              "nativeQueryRef": "Incidents"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Incidents (Station Ground)"
+                }
+              },
+              "queryRef": "_Measures.Incidents (Station Ground)",
+              "nativeQueryRef": "Incidents (Station Ground)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Mobilisations"
+                }
+              },
+              "queryRef": "_Measures.Mobilisations",
+              "nativeQueryRef": "Mobilisations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Incidents YoY %"
+                }
+              },
+              "queryRef": "_Measures.Incidents YoY %",
+              "nativeQueryRef": "Incidents YoY %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "P90 First Pump (min)"
+                }
+              },
+              "queryRef": "_Measures.P90 First Pump (min)",
+              "nativeQueryRef": "P90 First Pump (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Notional Cost"
+                }
+              },
+              "queryRef": "_Measures.Total Notional Cost",
+              "nativeQueryRef": "Total Notional Cost"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

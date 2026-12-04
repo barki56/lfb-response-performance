@@ -1,0 +1,34 @@
+table DimProperty
+	lineageTag: 22a92249-4922-48ea-ac99-386496ed5e4f
+
+	column PropertyCategory
+		dataType: string
+		lineageTag: 22f8c806-6f0f-4427-b52a-3bfc1e4f403d
+		summarizeBy: none
+		sourceColumn: PropertyCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column PropertyType
+		dataType: string
+		lineageTag: ca3ee9f7-47da-467a-b961-9a87dc7bf28c
+		summarizeBy: none
+		sourceColumn: PropertyType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProperty = m
+		mode: import
+		source =
+				let
+				    Source = FactIncident,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"PropertyCategory", "PropertyType"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns", {"PropertyType"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Duplicates", each [PropertyType] <> null and [PropertyType] <> "")
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

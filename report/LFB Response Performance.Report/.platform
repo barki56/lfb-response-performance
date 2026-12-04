@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "LFB Response Performance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "10dc4756-e171-4b96-aeeb-ba6b86f63b39"
+  }
+}

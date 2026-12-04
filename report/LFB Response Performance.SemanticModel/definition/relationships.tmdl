@@ -1,0 +1,29 @@
+relationship becb19b0-0f59-d083-53a9-aac72cb1cdd7
+	fromColumn: FactIncident.DateOfCall
+	toColumn: DimDate.Date
+
+relationship fa6b3c82-111c-ad7e-2d22-e33b8e3e0607
+	fromColumn: FactMobilisation.MobilisedDate
+	toColumn: DimDate.Date
+
+relationship 1e25c55c-ce38-d395-aa69-9651731f4e0b
+	fromColumn: FactIncident.IncGeo_BoroughCode
+	toColumn: DimBorough.BoroughCode
+
+relationship 78aaf838-ae4b-54c0-a864-0843bb9f0d8a
+	fromColumn: FactIncident.PropertyType
+	toColumn: DimProperty.PropertyType
+
+relationship 92133efb-8c1f-2b88-7c2a-fbc55e551d84
+	fromColumn: FactMobilisation.DeployedFromStation_Name
+	toColumn: DimStation.Station
+
+relationship f2873925-4756-8ee8-9f03-f0de3b489ea4
+	fromColumn: FactIncident.FirstPumpArriving_DeployedFromStation
+	toColumn: DimStation.Station
+
+relationship 51dcf977-5a33-e491-40f2-f420649cf088
+	isActive: false
+	fromColumn: FactIncident.IncidentStationGround
+	toColumn: DimStation.Station
+

@@ -1,0 +1,100 @@
+table _Measures
+	lineageTag: 06c897a7-2291-485d-be40-1701cf77549c
+
+	measure Incidents = COUNTROWS ( FactIncident )
+		formatString: 0
+		lineageTag: 61d951e6-ad1f-403b-ac3b-0d8f5e2ee271
+
+	measure Mobilisations = COUNTROWS ( FactMobilisation )
+		formatString: 0
+		lineageTag: 52504c22-de6a-4bfa-a3ae-21c25d4d049a
+
+	measure 'Avg First Pump (min)' =
+			
+			DIVIDE ( AVERAGE ( FactIncident[FirstPumpArriving_AttendanceTime] ), 60 )
+		formatString: 0.00
+		lineageTag: 31ef3ee4-5d63-4c4d-b3a7-a88143b0be9b
+
+	measure '% First Pump Within 6 Min' =
+			
+			VAR Attended = COUNT ( FactIncident[FirstPumpArriving_AttendanceTime] )
+			VAR Within6 =
+			    CALCULATE (
+			        COUNT ( FactIncident[FirstPumpArriving_AttendanceTime] ),
+			        FactIncident[FirstPumpArriving_AttendanceTime] <= 360
+			    )
+			RETURN DIVIDE ( Within6, Attended )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4412a275-eb01-4a44-8473-c7aa43631ea4
+
+	measure 'P90 First Pump (min)' =
+			
+			DIVIDE ( PERCENTILE.INC ( FactIncident[FirstPumpArriving_AttendanceTime], 0.9 ), 60 )
+		formatString: 0.00
+		lineageTag: fac414ef-46d3-4965-8838-7b980d480a88
+
+	measure 'Total Notional Cost' = SUM ( FactIncident[NotionalCost] )
+		formatString: "£"#,0;-"£"#,0;"£"#,0
+		lineageTag: 534caf11-829a-4fff-86b0-810c49f5f64d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Incidents YoY %' =
+			
+			VAR MaxDataDate = CALCULATE ( MAX ( FactIncident[DateOfCall] ), ALL ( FactIncident ) )
+			VAR Curr = [Incidents]
+			VAR Prev =
+			    CALCULATE (
+			        [Incidents],
+			        SAMEPERIODLASTYEAR ( DimDate[Date] ),
+			        DimDate[Date] <= EDATE ( MaxDataDate, -12 )
+			    )
+			RETURN
+			    IF ( HASONEVALUE ( DimDate[Year] ), DIVIDE ( Curr - Prev, Prev ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b917ff3a-f38e-4f20-8156-6e7336267976
+
+	measure 'Incidents (Station Ground)' =
+			
+			CALCULATE (
+			    [Incidents],
+			    USERELATIONSHIP ( DimStation[Station], FactIncident[IncidentStationGround] )
+			)
+		formatString: 0
+		lineageTag: 9b3a9d09-f89c-4de8-840c-ee94e72f179b
+
+	measure 'Station Title' =
+			
+			"Station: " & SELECTEDVALUE ( DimStation[Station], "All stations" )
+		lineageTag: 203a7303-364d-491b-85d9-5840057e3a7f
+
+	measure 'Avg Turnout (min)' =
+			
+			DIVIDE (
+			    CALCULATE ( AVERAGE ( FactMobilisation[TurnoutTimeSeconds] ),
+			        FactMobilisation[PerformanceReporting] = "1" ),
+			    60 )
+		formatString: 0.00
+		lineageTag: bb5c4015-6f01-44db-913f-5d6ee4712474
+
+	measure 'Avg Travel (min)' =
+			
+			DIVIDE (
+			    CALCULATE ( AVERAGE ( FactMobilisation[TravelTimeSeconds] ),
+			        FactMobilisation[PerformanceReporting] = "1" ),
+			    60 )
+		formatString: 0.00
+		lineageTag: cbfa27c7-e8ad-4358-8162-15b2fd7bf2fb
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

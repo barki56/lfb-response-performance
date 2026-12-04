@@ -1,0 +1,12 @@
+# Raw data is large (500 MB+) - download links are in the README
+data/
+
+# Binary report file (over GitHub's 100 MB limit) - the .pbip project is tracked instead
+*.pbix
+
+# Power BI Project local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# macOS
+.DS_Store

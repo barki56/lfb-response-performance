@@ -1,0 +1,254 @@
+table FactIncident
+	lineageTag: 0e0bac20-4f8f-4117-9ff7-6b2c66d41a7a
+
+	column IncidentNumber
+		dataType: string
+		lineageTag: b916bd5c-1b74-4d28-ad36-f259ab45311b
+		summarizeBy: none
+		sourceColumn: IncidentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateOfCall
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7d046e64-2678-4cc3-8376-3c20149b9b79
+		summarizeBy: none
+		sourceColumn: DateOfCall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TimeOfCall
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 0a1b3af4-7203-401c-af90-f5072cc056ec
+		summarizeBy: none
+		sourceColumn: TimeOfCall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column HourOfCall
+		dataType: int64
+		formatString: 0
+		lineageTag: 040dd57f-0cc8-4a52-830f-25c8468fc0c8
+		summarizeBy: sum
+		sourceColumn: HourOfCall
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncidentGroup
+		dataType: string
+		lineageTag: b1d38d39-2369-499e-98b0-58e4b592ebce
+		summarizeBy: none
+		sourceColumn: IncidentGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column StopCodeDescription
+		dataType: string
+		lineageTag: 856ec960-243d-4c31-bd20-d11817dbcd6b
+		summarizeBy: none
+		sourceColumn: StopCodeDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpecialServiceType
+		dataType: string
+		lineageTag: 6bfd530c-6765-495b-986c-4bd120e4b15e
+		summarizeBy: none
+		sourceColumn: SpecialServiceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PropertyCategory
+		dataType: string
+		lineageTag: e3bd1dbd-eb77-4a79-88b2-68da9bb75d4e
+		summarizeBy: none
+		sourceColumn: PropertyCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column PropertyType
+		dataType: string
+		lineageTag: 0862e571-f4a3-4b39-a4c0-3062761e61c7
+		summarizeBy: none
+		sourceColumn: PropertyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncGeo_BoroughCode
+		dataType: string
+		lineageTag: 8c0dde19-83a6-491e-a084-084e91da3609
+		summarizeBy: none
+		sourceColumn: IncGeo_BoroughCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borough
+		dataType: string
+		lineageTag: 4b02f96f-abdd-4a72-8e24-7a7b438757d8
+		summarizeBy: none
+		sourceColumn: Borough
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncGeo_WardCode
+		dataType: string
+		lineageTag: a13cdcd2-9042-442b-afc0-f9d42ac96982
+		summarizeBy: none
+		sourceColumn: IncGeo_WardCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncGeo_WardNameNew
+		dataType: string
+		lineageTag: 6bd74e34-09e7-4b4b-9afa-522777464970
+		summarizeBy: none
+		sourceColumn: IncGeo_WardNameNew
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: 09eb2674-9552-42db-a96f-9e670f70c356
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 237d486c-9d24-4291-9a26-fd92e0ee9c1c
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IncidentStationGround
+		dataType: string
+		lineageTag: adc805da-a00a-49cc-b721-c96249bb11f4
+		summarizeBy: none
+		sourceColumn: IncidentStationGround
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstPumpArriving_AttendanceTime
+		dataType: int64
+		formatString: 0
+		lineageTag: 95707681-3d44-4fea-841b-5a24aa405cd8
+		summarizeBy: sum
+		sourceColumn: FirstPumpArriving_AttendanceTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstPumpArriving_DeployedFromStation
+		dataType: string
+		lineageTag: d4ddf744-ac9c-438d-af60-280609fc5c1d
+		summarizeBy: none
+		sourceColumn: FirstPumpArriving_DeployedFromStation
+
+		annotation SummarizationSetBy = Automatic
+
+	column SecondPumpArriving_AttendanceTime
+		dataType: int64
+		formatString: 0
+		lineageTag: 81ff4010-08fd-4e96-81fd-040424c2f6a3
+		summarizeBy: sum
+		sourceColumn: SecondPumpArriving_AttendanceTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column SecondPumpArriving_DeployedFromStation
+		dataType: string
+		lineageTag: 0d6027fa-4e56-4d48-a6a5-90a990a031de
+		summarizeBy: none
+		sourceColumn: SecondPumpArriving_DeployedFromStation
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumStationsWithPumpsAttending
+		dataType: int64
+		formatString: 0
+		lineageTag: ba162286-c1f4-4acf-9c71-9c9ddd454448
+		summarizeBy: sum
+		sourceColumn: NumStationsWithPumpsAttending
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumPumpsAttending
+		dataType: int64
+		formatString: 0
+		lineageTag: 33093681-b20b-4b8e-a2b8-95d438d3935c
+		summarizeBy: sum
+		sourceColumn: NumPumpsAttending
+
+		annotation SummarizationSetBy = Automatic
+
+	column PumpCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 01d34c0a-de61-4ec8-ad16-a16d4e510d25
+		summarizeBy: sum
+		sourceColumn: PumpCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column PumpMinutesRounded
+		dataType: int64
+		formatString: 0
+		lineageTag: 46b160e9-9000-480d-8b3b-fa5b8e10b5e1
+		summarizeBy: sum
+		sourceColumn: PumpMinutesRounded
+
+		annotation SummarizationSetBy = Automatic
+
+	column NotionalCost
+		dataType: int64
+		formatString: 0
+		lineageTag: a2013e43-473e-4dcd-9dba-626b849c9678
+		summarizeBy: sum
+		sourceColumn: NotionalCost
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCalls
+		dataType: int64
+		formatString: 0
+		lineageTag: 38d1fce0-1dd3-4f6d-af07-1dd64a8010c1
+		summarizeBy: sum
+		sourceColumn: NumCalls
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactIncident = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files(pRootFolder & "\data\raw\incidents"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (2)", each #"Transform File (2)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (2)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (2)", Table.ColumnNames(#"Transform File (2)"(#"Sample File (2)"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"IncidentNumber", type text}, {"CalYear", Int64.Type}, {"HourOfCall", Int64.Type}, {"IncidentGroup", type text}, {"StopCodeDescription", type text}, {"SpecialServiceType", type text}, {"PropertyCategory", type text}, {"PropertyType", type text}, {"AddressQualifier", type text}, {"Postcode_full", type text}, {"Postcode_district", type text}, {"UPRN", Int64.Type}, {"USRN", Int64.Type}, {"IncGeo_BoroughCode", type text}, {"IncGeo_BoroughName", type text}, {"ProperCase", type text}, {"IncGeo_WardCode", type text}, {"IncGeo_WardName", type text}, {"IncGeo_WardNameNew", type text}, {"Easting_m", type any}, {"Northing_m", type any}, {"Easting_rounded", Int64.Type}, {"Northing_rounded", Int64.Type}, {"Latitude", type any}, {"Longitude", type any}, {"FRS", type text}, {"IncidentStationGround", type text}, {"FirstPumpArriving_AttendanceTime", type any}, {"FirstPumpArriving_DeployedFromStation", type text}, {"SecondPumpArriving_AttendanceTime", type any}, {"SecondPumpArriving_DeployedFromStation", type text}, {"NumStationsWithPumpsAttending", type any}, {"NumPumpsAttending", type any}, {"PumpCount", Int64.Type}, {"PumpMinutesRounded", Int64.Type}, {"Notional Cost (£)", Int64.Type}, {"NumCalls", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [CalYear] >= pStartYear),
+				    #"Replaced Value" = Table.ReplaceValue(#"Filtered Rows","NULL",null,Replacer.ReplaceValue,{"Source.Name", "IncidentNumber", "DateOfCall", "CalYear", "TimeOfCall", "HourOfCall", "IncidentGroup", "StopCodeDescription", "SpecialServiceType", "PropertyCategory", "PropertyType", "AddressQualifier", "Postcode_full", "Postcode_district", "UPRN", "USRN", "IncGeo_BoroughCode", "IncGeo_BoroughName", "ProperCase", "IncGeo_WardCode", "IncGeo_WardName", "IncGeo_WardNameNew", "Easting_m", "Northing_m", "Easting_rounded", "Northing_rounded", "Latitude", "Longitude", "FRS", "IncidentStationGround", "FirstPumpArriving_AttendanceTime", "FirstPumpArriving_DeployedFromStation", "SecondPumpArriving_AttendanceTime", "SecondPumpArriving_DeployedFromStation", "NumStationsWithPumpsAttending", "NumPumpsAttending", "PumpCount", "PumpMinutesRounded", "Notional Cost (£)", "NumCalls"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"DateOfCall", type date}, {"TimeOfCall", type time}, {"Latitude", type number}, {"Longitude", type number}, {"FirstPumpArriving_AttendanceTime", Int64.Type}, {"SecondPumpArriving_AttendanceTime", Int64.Type}, {"NumStationsWithPumpsAttending", Int64.Type}, {"NumPumpsAttending", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{"Source.Name"}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Removed Columns",{"IncidentNumber", "DateOfCall", "TimeOfCall", "HourOfCall", "IncidentGroup", "StopCodeDescription", "SpecialServiceType", "PropertyCategory", "PropertyType", "IncGeo_BoroughCode", "ProperCase", "IncGeo_WardCode", "IncGeo_WardNameNew", "Latitude", "Longitude", "IncidentStationGround", "FirstPumpArriving_AttendanceTime", "FirstPumpArriving_DeployedFromStation", "SecondPumpArriving_AttendanceTime", "SecondPumpArriving_DeployedFromStation", "NumStationsWithPumpsAttending", "NumPumpsAttending", "PumpCount", "PumpMinutesRounded", "Notional Cost (£)", "NumCalls"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"ProperCase", "Borough"}, {"Notional Cost (£)", "NotionalCost"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
