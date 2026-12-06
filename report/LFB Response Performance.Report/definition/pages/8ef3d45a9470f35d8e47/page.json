@@ -70,8 +70,6 @@
       {
         "name": "122731e933747afee3a3",
         "boundFilter": "b0fa72f41d021a4ff823",
-        "asAggregation": false,
-        "qnaSingleSelectRequired": false,
         "fieldExpr": {
           "Column": {
             "Expression": {

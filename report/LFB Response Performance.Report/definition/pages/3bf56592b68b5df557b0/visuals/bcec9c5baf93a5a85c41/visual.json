@@ -1,0 +1,153 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "bcec9c5baf93a5a85c41",
+  "position": {
+    "x": 9.3658536585365866,
+    "y": 79.609756097560975,
+    "z": 0,
+    "height": 522.14634146341461,
+    "width": 1910.6341463414635,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "keyDriversVisual",
+    "query": {
+      "queryState": {
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactIncident"
+                        }
+                      },
+                      "Property": "HourOfCall"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FactIncident.HourOfCall)",
+              "nativeQueryRef": "Sum of HourOfCall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProperty"
+                    }
+                  },
+                  "Property": "PropertyCategory"
+                }
+              },
+              "queryRef": "DimProperty.PropertyCategory",
+              "nativeQueryRef": "PropertyCategory"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimBorough"
+                    }
+                  },
+                  "Property": "Borough"
+                }
+              },
+              "queryRef": "DimBorough.Borough",
+              "nativeQueryRef": "Borough"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIncident"
+                    }
+                  },
+                  "Property": "IncidentGroup"
+                }
+              },
+              "queryRef": "FactIncident.IncidentGroup",
+              "nativeQueryRef": "IncidentGroup"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "DimDate.Month",
+              "nativeQueryRef": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDate"
+                    }
+                  },
+                  "Property": "DayOfWeek"
+                }
+              },
+              "queryRef": "DimDate.DayOfWeek",
+              "nativeQueryRef": "DayOfWeek"
+            }
+          ]
+        },
+        "Target": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactIncident"
+                    }
+                  },
+                  "Property": "Within 6 Min"
+                }
+              },
+              "queryRef": "FactIncident.Within 6 Min",
+              "nativeQueryRef": "Within 6 Min"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "keyDrivers": [
+        {
+          "properties": {
+            "targetValue": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''No'''"
+                }
+              }
+            },
+            "selectedAnalysis": {
+              "expr": {
+                "Literal": {
+                  "Value": "'topProfiles'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

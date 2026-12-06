@@ -1,0 +1,39 @@
+table UserSecurity
+	isHidden
+	lineageTag: 0fdc0144-f506-40e2-ad61-19fa80235836
+
+	column Email
+		dataType: string
+		isHidden
+		lineageTag: 82ad9572-d089-44ca-a339-91d44d95c605
+		summarizeBy: none
+		sourceColumn: Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Borough
+		dataType: string
+		isHidden
+		lineageTag: b092fb3a-ee4c-4fed-a855-189607483f5e
+		summarizeBy: none
+		sourceColumn: Borough
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UserSecurity = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45Wyk3MS0xPLdLLyMzJycxLT8nPcyhJLS7RS87PVdJR8oCLKsXqIBQnJ+ampKIodAaLEFDkWQwyrARkWCwA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Email = _t, Borough = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Email", type text}, {"Borough", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

@@ -25,7 +25,7 @@ queryGroup 'Transform File from incidents\Helper Queries'
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["pRootFolder","FactMobilisation","Sample File","Parameter1","Transform Sample File","Transform File","pStartYear","FactIncident","Parameter2","Transform Sample File (2)","Sample File (2)","Transform File (2)","DimBorough","DimProperty","DimStation","_Measures"]
+annotation PBI_QueryOrder = ["pRootFolder","FactMobilisation","Sample File","Parameter1","Transform Sample File","Transform File","pStartYear","FactIncident","Parameter2","Transform Sample File (2)","Sample File (2)","Transform File (2)","DimBorough","DimProperty","DimStation","_Measures","UserSecurity"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -37,6 +37,9 @@ ref table DimStation
 ref table DimDate
 ref table _Measures
 ref table 'Response Measure'
+ref table UserSecurity
+
+ref role 'Borough Manager (2)'
 
 ref cultureInfo en-US
 

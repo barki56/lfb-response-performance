@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "b650c99ff828a4c88d80",
   "position": {
-    "x": 736.66666666666674,
-    "y": 150,
-    "z": 1001,
-    "height": 358.33333333333337,
-    "width": 715,
-    "tabOrder": 1001
+    "x": 960.00000000000011,
+    "y": 518.81656804733734,
+    "z": 2000,
+    "height": 539.64497041420123,
+    "width": 960.00000000000011,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "barChart",
@@ -42,12 +42,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg First Pump (min)"
+                  "Property": "P90 First Pump (min)"
                 }
               },
-              "queryRef": "_Measures.Avg First Pump (min)",
-              "nativeQueryRef": "Avg First Pump (min)",
-              "displayName": "Avg First Pump (min)"
+              "queryRef": "_Measures.P90 First Pump (min)",
+              "nativeQueryRef": "P90 First Pump (min)",
+              "displayName": "P90 First Pump (min)"
             }
           ],
           "fieldParameters": [
@@ -78,7 +78,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Avg First Pump (min)"
+                "Property": "P90 First Pump (min)"
               }
             },
             "direction": "Descending"
@@ -87,24 +87,25 @@
         "isDefaultSort": true
       }
     },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
-      {
-        "name": "6cd3745c67b2f6054425",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimStation"
-              }
-            },
-            "Property": "Station"
-          }
-        },
-        "type": "Categorical"
-      },
       {
         "name": "8fc9725b84ef3b6136c6",
         "field": {
@@ -120,6 +121,20 @@
         "type": "Advanced",
         "howCreated": "User",
         "isHiddenInViewMode": true
+      },
+      {
+        "name": "5d9dfe1dc67b8935d385",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimStation"
+              }
+            },
+            "Property": "Station"
+          }
+        },
+        "type": "Categorical"
       }
     ],
     "filterSortOrder": "Descending"

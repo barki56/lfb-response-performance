@@ -27,3 +27,9 @@ relationship 51dcf977-5a33-e491-40f2-f420649cf088
 	fromColumn: FactIncident.IncidentStationGround
 	toColumn: DimStation.Station
 
+relationship AutoDetected_8de00307-3ccc-452f-b162-2edd6d9dc729
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: UserSecurity.Borough
+	toColumn: DimBorough.Borough
+

@@ -1,0 +1,14 @@
+role 'Borough Manager (2)'
+	modelPermission: read
+
+	tablePermission _Measures
+
+	tablePermission DimBorough =
+			[Borough] IN
+			    CALCULATETABLE (
+			        VALUES ( UserSecurity[Borough] ),
+			        UserSecurity[Email] = USERPRINCIPALNAME ()
+			    )
+
+	annotation PBI_Id = c344a00ef50d4f0aa12cee9606daae7d
+

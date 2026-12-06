@@ -4,10 +4,10 @@
   "position": {
     "x": 959.57446808510645,
     "y": 138.29787234042553,
-    "z": 7,
+    "z": 7000,
     "height": 404,
     "width": 960,
-    "tabOrder": 7
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "barChart",
@@ -152,20 +152,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "185d69778122bd3f63df",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Mobilisations"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "7711dcacf22f09e2cc58",
   "position": {
-    "x": 10,
-    "y": 518.33333333333337,
-    "z": 1002,
-    "height": 431.66666666666669,
-    "width": 1441.6666666666667,
-    "tabOrder": 1002
+    "x": 7.5739644970414206,
+    "y": 518.81656804733734,
+    "z": 3000,
+    "height": 539.64497041420123,
+    "width": 950.53254437869828,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -61,12 +61,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg First Pump (min)"
+                  "Property": "P90 First Pump (min)"
                 }
               },
-              "queryRef": "_Measures.Avg First Pump (min)",
-              "nativeQueryRef": "Avg First Pump (min)",
-              "displayName": "Avg First Pump (min)"
+              "queryRef": "_Measures.P90 First Pump (min)",
+              "nativeQueryRef": "P90 First Pump (min)",
+              "displayName": "P90 First Pump (min)"
             }
           ],
           "fieldParameters": [
@@ -295,21 +295,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "2c7637dd9a295c0ef485",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimBorough"
-              }
-            },
-            "Property": "Borough"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "92761205f85547af35dc",
+        "name": "5af23750c0d91eca95a0",
         "field": {
           "Column": {
             "Expression": {
@@ -321,6 +307,20 @@
           }
         },
         "type": "Advanced"
+      },
+      {
+        "name": "680dac76d121fea1d4a5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimBorough"
+              }
+            },
+            "Property": "Borough"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

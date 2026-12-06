@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "e4c3a3cdabb275617920",
   "position": {
-    "x": 10,
-    "y": 150,
+    "x": 7.5739644970414206,
+    "y": 0,
     "z": 1000,
-    "height": 358.33333333333337,
-    "width": 715,
+    "height": 511.24260355029588,
+    "width": 1528.0473372781066,
     "tabOrder": 1000
   },
   "visual": {
@@ -42,12 +42,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg First Pump (min)"
+                  "Property": "P90 First Pump (min)"
                 }
               },
-              "queryRef": "_Measures.Avg First Pump (min)",
-              "nativeQueryRef": "Avg First Pump (min)",
-              "displayName": "Avg First Pump (min)"
+              "queryRef": "_Measures.P90 First Pump (min)",
+              "nativeQueryRef": "P90 First Pump (min)",
+              "displayName": "P90 First Pump (min)"
             }
           ],
           "fieldParameters": [
@@ -87,6 +87,52 @@
         "isDefaultSort": true
       }
     },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% First Pump Within 6 Min by Month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a7720328970a91476290",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "MonthStart"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

@@ -22,7 +22,7 @@ table _Measures
 			    CALCULATE (
 			        COUNT ( FactIncident[FirstPumpArriving_AttendanceTime] ),
 			        FactIncident[FirstPumpArriving_AttendanceTime] <= 360
-			    )
+			    ) + 0
 			RETURN DIVIDE ( Within6, Attended )
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 4412a275-eb01-4a44-8473-c7aa43631ea4
@@ -85,6 +85,9 @@ table _Measures
 			    60 )
 		formatString: 0.00
 		lineageTag: cbfa27c7-e8ad-4358-8162-15b2fd7bf2fb
+
+	measure 'Borough Title' = SELECTEDVALUE ( DimBorough[Borough], "All boroughs" )
+		lineageTag: 72462965-f76f-4566-bfb2-7d0ff3bf0941
 
 	partition _Measures = m
 		mode: import

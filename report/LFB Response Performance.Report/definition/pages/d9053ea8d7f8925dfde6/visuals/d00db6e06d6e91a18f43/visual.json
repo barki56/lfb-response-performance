@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
   "name": "d00db6e06d6e91a18f43",
   "position": {
-    "x": 10,
+    "x": 1535.6213017751481,
     "y": 0,
     "z": 0,
-    "height": 150,
-    "width": 280,
+    "height": 511.24260355029588,
+    "width": 384.37869822485209,
     "tabOrder": 0
   },
   "visual": {
@@ -81,7 +81,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''_Measures''[Avg First Pump (min)]'"
+                                "Value": "'''_Measures''[P90 First Pump (min)]'"
                               }
                             }
                           ]
@@ -109,7 +109,7 @@
                                 "0": [
                                   {
                                     "Literal": {
-                                      "Value": "'''_Measures''[Avg First Pump (min)]'"
+                                      "Value": "'''_Measures''[P90 First Pump (min)]'"
                                     }
                                   }
                                 ]
@@ -133,13 +133,20 @@
                         },
                         "valueMap": [
                           {
-                            "0": "Avg First Pump (min)"
+                            "0": "P90 First Pump (min)"
                           }
                         ]
                       }
                     }
                   }
                 ]
+              }
+            },
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
               }
             }
           }
@@ -159,12 +166,27 @@
         }
       ]
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "0cc96094a542cc5dc534",
+        "name": "be9bcfe71e15652871e6",
         "field": {
           "Column": {
             "Expression": {

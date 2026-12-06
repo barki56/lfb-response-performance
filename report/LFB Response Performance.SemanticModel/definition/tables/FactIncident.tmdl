@@ -228,6 +228,15 @@ table FactIncident
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Within 6 Min' =
+			
+			VAR t = FactIncident[FirstPumpArriving_AttendanceTime]
+			RETURN IF ( ISBLANK ( t ), BLANK (), IF ( t <= 360, "Yes", "No" ) )
+		lineageTag: 92f9c0da-6918-4940-9796-e2fc6bd1b985
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FactIncident = m
 		mode: import
 		source =
